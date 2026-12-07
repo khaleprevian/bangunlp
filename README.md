@@ -1,1 +1,3 @@
-# Here are your Instructions
+# How to setup
+npm install
+npm run dev
