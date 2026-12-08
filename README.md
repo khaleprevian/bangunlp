@@ -10,11 +10,13 @@ Landing page dan API BangunPOS dalam satu proyek:
 
 Import repository ini sebagai satu proyek Vercel dengan root directory repository. Konfigurasi `vercel.json` menjalankan build frontend dan menerbitkan hasilnya dari `frontend/build`; file TypeScript dalam `api/` otomatis menjadi serverless functions.
 
-Atur environment variables berikut di pengaturan proyek Vercel:
+Untuk landing page saat ini, environment variables MongoDB tidak perlu diatur: form demo hanya membuka WhatsApp dan tidak mengirim atau menyimpan data ke backend.
+
+Backend menyediakan endpoint status yang dapat menyimpan data pemeriksaan ke MongoDB. Jika endpoint `POST /api/status` atau `GET /api/status` akan digunakan, atur environment variables berikut di pengaturan proyek Vercel:
 
 - `MONGO_URL`: connection string MongoDB.
 - `DB_NAME`: nama database MongoDB.
-- `CORS_ORIGINS`: opsional, daftar origin yang dipisahkan koma; default `*`.
+- `CORS_ORIGINS`: opsional, daftar origin yang dipisahkan koma; default `*`. Tidak diperlukan untuk akses dari frontend pada domain Vercel yang sama.
 
 ## Pengembangan
 
